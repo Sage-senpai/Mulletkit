@@ -1,0 +1,27 @@
+{
+  "name": "mulletkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zod-typed TypeScript SDK + React hooks + CLI for LI.FI Earn",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck"
+  },
+  "keywords": [
+    "defi",
+    "lifi",
+    "earn",
+    "sdk",
+    "typescript",
+    "zod"
+  ],
+  "author": "",
+  "license": "MIT",
+  "packageManager": "pnpm@10.22.0",
+  "devDependencies": {
+    "turbo": "^2.9.5"
+  }
+}
