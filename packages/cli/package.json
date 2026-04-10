@@ -1,0 +1,31 @@
+{
+  "name": "@mulletkit/cli",
+  "version": "0.1.0",
+  "description": "Terminal CLI for LI.FI Earn — explore vaults, check portfolios, get quotes",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mulletkit": "./bin/mulletkit.js"
+  },
+  "files": ["dist", "bin"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mulletkit/core": "workspace:*",
+    "boxen": "^8.0.0",
+    "chalk": "^5.4.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.0",
+    "ora": "^8.1.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.4.0"
+  }
+}
