@@ -1,0 +1,5 @@
+export { EarnProvider, useEarnClient } from './context/EarnProvider.js'
+export { useVaults } from './hooks/useVaults.js'
+export { useVault } from './hooks/useVault.js'
+export { usePortfolio } from './hooks/usePortfolio.js'
+export { useDeposit, type DepositStatus, type DepositParams, type DepositResult } from './hooks/useDeposit.js'
