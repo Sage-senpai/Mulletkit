@@ -53,7 +53,7 @@ export const NormalizedVaultSchema = z.object({
   provider: z.string(),
   syncedAt: z.string(),
   analytics: AnalyticsSchema,
-  description: z.string().nullable(),
+  description: z.string().nullable().optional(),
   redeemPacks: z.array(PackSchema),
   depositPacks: z.array(PackSchema),
   isRedeemable: z.boolean(),

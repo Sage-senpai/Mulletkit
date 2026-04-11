@@ -56,6 +56,12 @@ describe('NormalizedVaultSchema', () => {
     expect(result.success).toBe(true)
   })
 
+  it('accepts missing description (undefined)', () => {
+    const { description, ...vaultWithoutDesc } = VALID_VAULT
+    const result = NormalizedVaultSchema.safeParse(vaultWithoutDesc)
+    expect(result.success).toBe(true)
+  })
+
   it('accepts null apy fields', () => {
     const vault = {
       ...VALID_VAULT,
