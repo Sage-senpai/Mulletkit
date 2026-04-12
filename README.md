@@ -18,15 +18,33 @@
 | `@mulletkit/core` | Typed API client + Zod schemas + utility functions |
 | `@mulletkit/react` | React hooks — `useVaults`, `useVault`, `usePortfolio`, `useDeposit` |
 | `@mulletkit/cli` | Terminal CLI — explore vaults, check portfolios, get quotes |
-| `apps/playground` | Next.js 15 app — live API explorer + deposit flow + portfolio view |
+| `apps/playground` | Next.js 14 app — live API explorer + deposit flow + portfolio view |
 
-## Quickstart
+## Getting Started
 
 ```bash
-# Install
-pnpm add @mulletkit/core
+# Clone and install
+git clone https://github.com/Sage-senpai/Mulletkit.git
+cd Mulletkit
+pnpm install
 
-# Use
+# Set your LI.FI API key (get one free at https://li.fi/plans/)
+export LIFI_API_KEY=your_key_here
+
+# Build all packages
+pnpm build
+
+# Run the playground at http://localhost:3000
+pnpm dev
+```
+
+## Live Demo
+
+**Playground**: [mulletkit-playground.vercel.app](https://mulletkit-playground.vercel.app)
+
+## SDK Quickstart
+
+```typescript
 import { createEarnClient } from '@mulletkit/core'
 
 const earn = createEarnClient({
@@ -46,10 +64,6 @@ for (const vault of vaults) {
 ```
 
 ### React
-
-```bash
-pnpm add @mulletkit/core @mulletkit/react
-```
 
 ```tsx
 import { EarnProvider, useVaults } from '@mulletkit/react'
@@ -75,29 +89,33 @@ function VaultList() {
 
 ## CLI Usage
 
+After cloning and building (`pnpm install && pnpm build`):
+
 ```bash
-# List vaults
-mulletkit vaults list --chain 8453 --asset USDC --sort apy
+# List top USDC vaults on Base by APY
+pnpm cli vaults list --chain 8453 --asset USDC --sort apy --limit 10
 
-# Get vault details
-mulletkit vaults get 8453 0x5435bc53f2c61298167cdb11cdf0db2bfa259ca0
+# List vaults on Ethereum by TVL
+pnpm cli vaults list --chain 1 --sort tvl --limit 5
 
-# Check portfolio
-mulletkit portfolio 0xYourWalletAddress
+# View portfolio for any wallet
+pnpm cli portfolio 0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045
 
 # Get a deposit quote
-mulletkit quote --vault 0xLP --chain 8453 --from-token 0xUSDC --amount 100 --wallet 0xYou
+pnpm cli quote --vault 0xLP --chain 8453 --from-token 0xUSDC --amount 100 --wallet 0xYou
 
-# Save API key
-mulletkit config set-key YOUR_API_KEY
+# Save API key locally
+pnpm cli config set-key YOUR_API_KEY
+```
+
+Or run directly:
+```bash
+node packages/cli/bin/mulletkit.js vaults list --chain 8453 --asset USDC --sort apy
 ```
 
 ## Playground
 
 ```bash
-# From monorepo root
-pnpm install
-pnpm build
 pnpm dev
 # Open http://localhost:3000
 ```
@@ -128,8 +146,17 @@ Each screen includes a live code panel showing the exact SDK call that produced 
 - **viem** for EVM utilities
 - **TanStack Query v5** for data fetching
 - **wagmi v2** + **RainbowKit** for wallet connection
-- **Next.js 15** with App Router and Turbopack
-- **Tailwind CSS v4** with shadcn-inspired theming
+- **Next.js 14** with App Router
+- **Tailwind CSS v4** with custom theming
+- **Turborepo** for monorepo orchestration
+
+## Running Tests
+
+```bash
+pnpm test        # all tests
+pnpm typecheck   # typecheck all packages
+pnpm build       # build everything
+```
 
 ## Acknowledgements
 
