@@ -16,6 +16,7 @@ export {
 } from './chain.js'
 
 export {
+  PositionAssetSchema,
   PositionSchema,
   PortfolioResponseSchema,
 } from './position.js'

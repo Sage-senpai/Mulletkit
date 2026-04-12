@@ -1,14 +1,18 @@
 import { z } from 'zod'
-import { NormalizedVaultSchema } from './vault.js'
+
+export const PositionAssetSchema = z.object({
+  address: z.string(),
+  name: z.string(),
+  symbol: z.string(),
+  decimals: z.number(),
+})
 
 export const PositionSchema = z.object({
-  vault: NormalizedVaultSchema,
-  balance: z.string(),
+  chainId: z.number(),
+  protocolName: z.string(),
+  asset: PositionAssetSchema,
   balanceUsd: z.string(),
-  underlyingBalance: z.string().nullable(),
-  underlyingBalanceUsd: z.string().nullable(),
-  yieldEarned: z.string().nullable(),
-  yieldEarnedUsd: z.string().nullable(),
+  balanceNative: z.string(),
 })
 
 export const PortfolioResponseSchema = z.object({
