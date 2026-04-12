@@ -63,6 +63,6 @@ export const NormalizedVaultSchema = z.object({
 
 export const VaultsResponseSchema = z.object({
   data: z.array(NormalizedVaultSchema),
-  nextCursor: z.string().nullable(),
+  nextCursor: z.string().nullable().optional(),
   total: z.number(),
 })
